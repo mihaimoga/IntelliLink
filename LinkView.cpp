@@ -546,11 +546,14 @@ void CLinkView::ResizeListCtrl()
  * result of a check that is still running is shown as "Unknown", because the edited link no longer matches the
  * copy that was checked, and a link that was already checked keeps its status until the next refresh.
  *
- * The configuration file is not written here. CMainFrame::OnLinkModify saves after it has called ModifyLink(),
- * but a double-click (OnDblClickEntry) has no such step, so a change made that way reaches the file with the
- * next save, which follows the next insert, modify or remove command.
+ * Once the user has confirmed the dialog, the configuration file is written (SaveConfig()), so a change made by a
+ * double-click (OnDblClickEntry) does not wait for the next insert, modify or remove command. Nothing is written
+ * if the user cancels the dialog. The result of SaveConfig() is not checked, so a failure to write the file is not
+ * reported here.
  *
  * @param nListItem - the index of the row that shows the link
+ * @throws std::runtime_error if a string cannot be converted to UTF-8 while the file is written
+ *         (see CLinkSnapshot::SaveConfig)
  */
 void CLinkView::DoubleClickEntry(int nListItem)
 {
@@ -586,6 +589,8 @@ void CLinkView::DoubleClickEntry(int nListItem)
 				// The new Source URL may belong at another place in the order
 				GetListCtrl().Sort(0, TRUE, FALSE);
 			}
+
+			SaveConfig();
 		}
 	}
 }
@@ -909,8 +914,9 @@ bool CLinkView::InsertLink()
 /**
  * ModifyLink - lets the user edit the selected link
  *
- * Opens the same dialog as a double-click on the row does (see DoubleClickEntry()). The configuration file is
- * not written here; CMainFrame::OnLinkModify does it.
+ * Opens the same dialog as a double-click on the row does (see DoubleClickEntry()), so the configuration file is
+ * written there once the user has confirmed the dialog. CMainFrame::OnLinkModify saves once more after this
+ * function returns, whether or not the dialog was confirmed.
  *
  * @return true if a link was selected, even if the user then cancelled the dialog; false if nothing is selected
  */

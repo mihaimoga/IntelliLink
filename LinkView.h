@@ -146,11 +146,11 @@ public:
 	/**
 	 * DoubleClickEntry - edits a link in the properties dialog
 	 *
-	 * When the user confirms the dialog, the link in the snapshot and its list item are updated and
-	 * the list is sorted again. The change is not written to the configuration file here; call
-	 * SaveConfig() for that.
+	 * When the user confirms the dialog, the link in the snapshot and its list item are updated, the
+	 * list is sorted again and the configuration file is written (see SaveConfig()).
 	 *
 	 * @param nListItem - index of the list item that shows the link
+	 * @throws std::runtime_error if a string cannot be converted to UTF-8 while the file is written
 	 */
 	void DoubleClickEntry(int nListItem);
 
