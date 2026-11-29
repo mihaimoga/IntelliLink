@@ -82,11 +82,17 @@ extern CComModule _Module;
 #define APPLICATION_NAME "IntelliLink"
 
 #include <string>
+#include <string_view>
 #include <sstream>
 #include <iomanip>
 #include <atlsync.h>
 #include <vector>
 #include <filesystem>
+#include <atomic>
+#include <memory>
+#include <mutex>
+#include <thread>
+#include <stop_token>
 
 #define INSTALLER_URL _T("https://www.moga.doctor/freeware/IntelliLinkSetup.msi")
 #define APPLICATION_URL _T("https://www.moga.doctor/freeware/IntelliLink.xml")

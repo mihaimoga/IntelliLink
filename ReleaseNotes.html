@@ -139,6 +139,9 @@
 							<ul>
 								<li>Updated the embedded web browser (Microsoft Edge).</li>
 								<li>Updated <code>genUp4win</code> library to the latest version available;<br> The <em>Check for Updates</em> dialog now stays open when no new version is found, while the application exits after launching an available installer so its files can be updated.</li>
+								<li>The <strong>Refresh</strong> command no longer blocks the application: the links are now checked in the background, up to eight at a time, at startup, every 10 minutes and whenever you choose Refresh.<br><blockquote>The window stays responsive, the Status column shows <em>Checking...</em> until a link has been checked, the status bar reports the progress, and closing the application cancels the checks that are still running. Each source page is now downloaded only once per check.</blockquote></li>
+								<li>Rewrote <code>CLinkData::IsValidLink</code> to download the source page in memory and to read it as real HTML.<br><blockquote>Detects single-quoted and unquoted <code>href</code> attributes, anchors that span several lines or contain other markup, HTML entities (such as <code>&amp;amp;</code>) and relative links that resolve to the target URL, follows redirects and decodes the page according to its character set. A check gives up after 15 seconds without a connection or 20 seconds without data, and reads a page for at most 60 seconds and 8 MB. Source URLs must start with <code>http://</code> or <code>https://</code>.</blockquote></li>
+								<li>Fixed the link IDs assigned when <code>ConfigLink.xml</code> is loaded: a link added afterwards could receive the same ID as a loaded link, so that modifying or deleting it could affect the other one.</li>
 							</ul>
 						</li>
 					</ul>

@@ -230,7 +230,8 @@ void CMainFrame::OnTimer(UINT_PTR nIDEvent)
 	if (nIDEvent == m_nTimerID)
 	{
 		VERIFY(KillTimer(m_nTimerID));
-		OnLinkRefresh();
+		if (!m_pLinkView->IsRefreshing())
+			OnLinkRefresh();
 		m_nTimerID = SetTimer(1, TIMER_INTERVAL, nullptr);
 	}
 
@@ -242,6 +243,12 @@ void CMainFrame::OnLinkRefresh()
 	m_pTrayIcon.SetIcon(m_hIcons[0]);
 	ASSERT_VALID(m_pLinkView);
 	VERIFY(m_pLinkView->RefreshList());
+}
+
+// Called by the link view when all the links of a refresh have been checked
+void CMainFrame::OnRefreshCompleted()
+{
+	ASSERT_VALID(m_pLinkView);
 	m_pTrayIcon.SetIcon(m_pLinkView->IsVerified() ? m_hIcons[1] : m_hIcons[2]);
 }
 

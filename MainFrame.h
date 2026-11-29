@@ -38,6 +38,7 @@ public:
 
 // Operations
 public:
+	void OnRefreshCompleted();
 
 // Overrides
 public:

@@ -31,7 +31,7 @@ The portable zip edition of _IntelliLink_ can be removed by deleting the directo
 
 The _IntelliLink_ menu features the application's most important functions:
 
-- **Refresh**: Refreshes the status of all hyperlinks.
+- **Refresh**: Refreshes the status of all hyperlinks. The links are checked in the background, so you can keep working while the status bar shows the progress.
 - **Add IntelliLink**: Adds a new hyperlink to the list.
 - **Modify IntelliLink**: Modifies the selected hyperlink from the list.
 - **Delete IntelliLink**: Deletes the selected hyperlink from the list.
@@ -48,19 +48,18 @@ _Last reviewed: November 2026 (version 1.28 in development)._
 
 - **Up-to-date components**: each release picks up the latest Microsoft Edge WebView2 (embedded browser) and genUp4win (automatic updates) and, as new versions are published, TinyXML2 (link storage), Bootstrap (help and release notes pages) and PJ Naughter's MFC components.
 - **Update experience**: version 1.28 keeps the _Check for Updates_ dialog open when no new version is found, and exits the application after launching an available installer so that its files can be replaced. It builds on the SHA-256 verification of downloaded installers (version 1.26) and the download progress reporting (version 1.27).
+- **Background link checks**: _IntelliLink_ checks the links at startup, every 10 minutes and whenever you choose Refresh. Since version 1.28 this happens in the background, up to eight links at a time, so the window stays responsive while the Status column shows `Checking...` and the status bar reports the progress. Each source page is downloaded only once per check and read as real HTML, which covers single-quoted and unquoted `href` attributes, anchors that span several lines or contain other markup, HTML entities such as `&amp;`, redirects and pages in other character sets. Source URLs must start with `http://` or `https://`.
 - **Stability, security and performance**: bug fixes, security updates and performance tuning continue alongside new features.
 
 ### Next (planned, next in line)
 
-- **Faster, non-blocking Refresh**: today the links are checked one after another on the main thread, and the source page of every link is downloaded twice per check (once to fill the Status column and once to choose the tray icon). _IntelliLink_ runs this check at startup, every 10 minutes and whenever you choose Refresh. The plan is to download each page only once, run the checks in the background so that the window stays responsive, and report progress in the status bar.
-- **Clearer link status**: the Status column only shows Verified, Error or Unknown. The plan is to also show why a check failed (the page could not be downloaded, or the link was not found on it) and when the link was last checked.
+- **Clearer link status**: the Status column only shows Verified, Error or Unknown (and `Checking...` while a check is running). The plan is to also show why a check failed (the page could not be downloaded, or the link was not found on it) and when the link was last checked.
 
 ### Later (planned, larger efforts)
 
-- **More reliable link detection**: today _IntelliLink_ looks for an `href` attribute in double quotes that equals the target URL, followed by the exact anchor text on the same line. Reading the page as real HTML would also cover single-quoted attributes, anchors that span several lines or contain other markup, and HTML entities such as `&amp;`.
 - **Change notifications**: a tray balloon when a link changes from Verified to Error, instead of only switching the tray icon from happy to sad. The tray component used by _IntelliLink_ already supports balloons.
 
-Clearer status and change notifications need the same groundwork as the faster Refresh (a background check that returns a detailed result), which is why the faster Refresh comes first.
+Clearer status and change notifications both need the background check introduced in version 1.28 to return a detailed result instead of only Verified or Error, which is why the clearer status comes first.
 
 ### Under consideration (ideas, not yet committed)
 

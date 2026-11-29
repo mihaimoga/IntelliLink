@@ -63,7 +63,7 @@
 					<h2>Application's menu</h2>
 					<p>The <em>IntelliLink</em> menu features the application's most important functions:</p>
 					<ul>
-						<li><strong>Refresh</strong>: Refreshes the status of all hyperlinks.</li>
+						<li><strong>Refresh</strong>: Refreshes the status of all hyperlinks. The links are checked in the background, so you can keep working while the status bar shows the progress.</li>
 						<li><strong>Add IntelliLink</strong>: Adds a new hyperlink to the list.</li>
 						<li><strong>Modify IntelliLink</strong>: Modifies the selected hyperlink from the list.</li>
 						<li><strong>Delete IntelliLink</strong>: Deletes the selected hyperlink from the list.</li>
@@ -79,21 +79,20 @@
 					<ul>
 						<li><strong>Up-to-date components</strong>: each release picks up the latest Microsoft Edge WebView2 (embedded browser) and genUp4win (automatic updates) and, as new versions are published, TinyXML2 (link storage), Bootstrap (help and release notes pages) and PJ Naughter's MFC components.</li>
 						<li><strong>Update experience</strong>: version 1.28 keeps the <em>Check for Updates</em> dialog open when no new version is found, and exits the application after launching an available installer so that its files can be replaced. It builds on the SHA-256 verification of downloaded installers (version 1.26) and the download progress reporting (version 1.27).</li>
+						<li><strong>Background link checks</strong>: <em>IntelliLink</em> checks the links at startup, every 10 minutes and whenever you choose Refresh. Since version 1.28 this happens in the background, up to eight links at a time, so the window stays responsive while the Status column shows <code>Checking...</code> and the status bar reports the progress. Each source page is downloaded only once per check and read as real HTML, which covers single-quoted and unquoted <code>href</code> attributes, anchors that span several lines or contain other markup, HTML entities such as <code>&amp;amp;</code>, redirects and pages in other character sets. Source URLs must start with <code>http://</code> or <code>https://</code>.</li>
 						<li><strong>Stability, security and performance</strong>: bug fixes, security updates and performance tuning continue alongside new features.</li>
 					</ul>
 
 					<h3>Next <small class="text-body-secondary fw-normal">planned, next in line</small></h3>
 					<ul>
-						<li><strong>Faster, non-blocking Refresh</strong>: today the links are checked one after another on the main thread, and the source page of every link is downloaded twice per check (once to fill the Status column and once to choose the tray icon). <em>IntelliLink</em> runs this check at startup, every 10 minutes and whenever you choose Refresh. The plan is to download each page only once, run the checks in the background so that the window stays responsive, and report progress in the status bar.</li>
-						<li><strong>Clearer link status</strong>: the Status column only shows Verified, Error or Unknown. The plan is to also show why a check failed (the page could not be downloaded, or the link was not found on it) and when the link was last checked.</li>
+						<li><strong>Clearer link status</strong>: the Status column only shows Verified, Error or Unknown (and <code>Checking...</code> while a check is running). The plan is to also show why a check failed (the page could not be downloaded, or the link was not found on it) and when the link was last checked.</li>
 					</ul>
 
 					<h3>Later <small class="text-body-secondary fw-normal">planned, larger efforts</small></h3>
 					<ul>
-						<li><strong>More reliable link detection</strong>: today <em>IntelliLink</em> looks for an <code>href</code> attribute in double quotes that equals the target URL, followed by the exact anchor text on the same line. Reading the page as real HTML would also cover single-quoted attributes, anchors that span several lines or contain other markup, and HTML entities such as <code>&amp;amp;</code>.</li>
 						<li><strong>Change notifications</strong>: a tray balloon when a link changes from Verified to Error, instead of only switching the tray icon from happy to sad. The tray component used by <em>IntelliLink</em> already supports balloons.</li>
 					</ul>
-					<p>Clearer status and change notifications need the same groundwork as the faster Refresh (a background check that returns a detailed result), which is why the faster Refresh comes first.</p>
+					<p>Clearer status and change notifications both need the background check introduced in version 1.28 to return a detailed result instead of only Verified or Error, which is why the clearer status comes first.</p>
 
 					<h3>Under consideration <small class="text-body-secondary fw-normal">ideas, not yet committed</small></h3>
 					<ul>
