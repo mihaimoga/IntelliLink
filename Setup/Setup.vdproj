@@ -22,6 +22,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_033E9228E5913423CB2F085937E71A69"
+        "OwnerKey" = "8:_28C08AB3410242A7A54B8369AEF50EEF"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_11681AE023064063B1E657DDDE5D44B4"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -40,6 +46,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_2AB3F19F440C4591CDE3234B27670127"
+        "OwnerKey" = "8:_28C08AB3410242A7A54B8369AEF50EEF"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_44B4A9D25F8D4B7B5005327C669A162D"
         "OwnerKey" = "8:_8C744437FFFC4FF6892D0E71687A7227"
         "MsmSig" = "8:_UNDEFINED"
@@ -54,12 +66,6 @@
         {
         "MsmKey" = "8:_61D1341F980670054F146A4259B828D2"
         "OwnerKey" = "8:_8C744437FFFC4FF6892D0E71687A7227"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_6B08035616BD6B3FDBBA019ADC9F4265"
-        "OwnerKey" = "8:_28C08AB3410242A7A54B8369AEF50EEF"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -295,6 +301,26 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_033E9228E5913423CB2F085937E71A69"
+            {
+            "SourcePath" = "8:WININET.dll"
+            "TargetName" = "8:WININET.dll"
+            "Tag" = "8:"
+            "Folder" = "8:_91F2F8CD0D044568B8467531A259F534"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:TRUE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_11681AE023064063B1E657DDDE5D44B4"
             {
             "SourcePath" = "8:..\\IntelliLink.png"
@@ -319,6 +345,26 @@
             {
             "SourcePath" = "8:IMM32.dll"
             "TargetName" = "8:IMM32.dll"
+            "Tag" = "8:"
+            "Folder" = "8:_91F2F8CD0D044568B8467531A259F534"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:TRUE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_2AB3F19F440C4591CDE3234B27670127"
+            {
+            "SourcePath" = "8:api-ms-win-core-synch-l1-2-0.dll"
+            "TargetName" = "8:api-ms-win-core-synch-l1-2-0.dll"
             "Tag" = "8:"
             "Folder" = "8:_91F2F8CD0D044568B8467531A259F534"
             "Condition" = "8:"
@@ -831,15 +877,15 @@
         {
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:IntelliLink"
-        "ProductCode" = "8:{F080D6D3-295A-4266-A2CD-F45DEA1A9610}"
-        "PackageCode" = "8:{F5AB8F63-455D-4141-BE50-235A3E2A5A8C}"
+        "ProductCode" = "8:{34FD84E9-F7CE-4BA8-A7D7-94D07E282B9B}"
+        "PackageCode" = "8:{3D1187F9-1421-4D28-959E-F5EEFC70B9AA}"
         "UpgradeCode" = "8:{C3F63351-8016-4B2A-893A-003E83772952}"
         "AspNetVersion" = "8:"
         "RestartWWWService" = "11:FALSE"
         "RemovePreviousVersions" = "11:TRUE"
         "DetectNewerInstalledVersion" = "11:TRUE"
         "InstallAllUsers" = "11:TRUE"
-        "ProductVersion" = "8:1.28"
+        "ProductVersion" = "8:1.29"
         "Manufacturer" = "8:Stefan-Mihai MOGA"
         "ARPHELPTELEPHONE" = "8:+40745497982"
         "ARPHELPLINK" = "8:https://www.moga.doctor/"
