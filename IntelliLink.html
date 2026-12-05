@@ -7,7 +7,7 @@
 		<link rel="icon" type="image/png" href="https://www.moga.doctor/romania-flag-square-icon-256.png">
 		<link rel="apple-touch-icon" href="https://www.moga.doctor/romania-flag-square-icon-256.png">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 	</head>
 	<body>
 		<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
@@ -78,8 +78,7 @@
 					<h3>Now <small class="text-body-secondary fw-normal">in progress and ongoing</small></h3>
 					<ul>
 						<li><strong>Up-to-date components</strong>: each release picks up the latest Microsoft Edge WebView2 (embedded browser) and genUp4win (automatic updates) and, as new versions are published, TinyXML2 (link storage), Bootstrap (help and release notes pages) and PJ Naughter's MFC components.</li>
-						<li><strong>Update experience</strong>: version 1.28 keeps the <em>Check for Updates</em> dialog open when no new version is found, and exits the application after launching an available installer so that its files can be replaced. It builds on the SHA-256 verification of downloaded installers (version 1.26) and the download progress reporting (version 1.27).</li>
-						<li><strong>Background link checks</strong>: <em>IntelliLink</em> checks the links at startup, every 10 minutes and whenever you choose Refresh. Since version 1.28 this happens in the background, up to eight links at a time, so the window stays responsive while the Status column shows <code>Checking...</code> and the status bar reports the progress. Each source page is downloaded only once per check and read as real HTML, which covers single-quoted and unquoted <code>href</code> attributes, anchors that span several lines or contain other markup, HTML entities such as <code>&amp;amp;</code>, redirects and pages in other character sets. Source URLs must start with <code>http://</code> or <code>https://</code>.</li>
+						<li><strong>Update experience</strong>: version 1.29 keeps the application open when the installer cannot be started, instead of exiting as if the update were under way, and deletes the temporary files that downloads leave behind. The application still exits after it has launched an available installer, so that the installer can replace its files. These changes follow the SHA-256 verification of downloaded installers (version 1.26), the download progress reporting (version 1.27) and the <em>Check for Updates</em> dialog that stays open when no new version is found (version 1.28).</li>
 						<li><strong>Native ARM64 and high-DPI support</strong>: version 1.29 adds a native ARM64 build for Windows on Arm devices and makes <em>IntelliLink</em> Per-Monitor V2 DPI aware, so that Windows no longer stretches its windows on high-DPI and mixed-DPI displays. The main window takes the size that Windows suggests when it is moved to a monitor with another DPI, the list adapts its columns and its scroll bar, and the tray icon is loaded at the size that fits the taskbar. The Ribbon and the status bar, which MFC draws, are not re-scaled yet and keep the scale of the system DPI. The setup project still builds the x86 and x64 installers only.</li>
 						<li><strong>Stability, security and performance</strong>: bug fixes, security updates and performance tuning continue alongside new features.</li>
 					</ul>
@@ -115,6 +114,6 @@
 				</div>
 			</div>
 		</div>
-		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 	</body>
 </html>
