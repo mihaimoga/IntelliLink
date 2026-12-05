@@ -42,13 +42,14 @@ The _IntelliLink_ menu features the application's most important functions:
 
 This roadmap outlines where _IntelliLink_ is heading. It brings together the work under way for the next release, the improvements that follow from how _IntelliLink_ works today, and the maintenance work that goes into every release. Items are grouped by horizon rather than by date, and their order may change as feedback arrives or as the libraries _IntelliLink_ builds on evolve, so please treat it as a statement of intent, not a promise. For everything that has already shipped, see the [Release Notes](https://github.com/mihaimoga/IntelliLink/releases).
 
-_Last reviewed: November 2026 (version 1.28 in development)._
+_Last reviewed: December 2026 (version 1.29 in development)._
 
 ### Now (in progress and ongoing)
 
 - **Up-to-date components**: each release picks up the latest Microsoft Edge WebView2 (embedded browser) and genUp4win (automatic updates) and, as new versions are published, TinyXML2 (link storage), Bootstrap (help and release notes pages) and PJ Naughter's MFC components.
 - **Update experience**: version 1.28 keeps the _Check for Updates_ dialog open when no new version is found, and exits the application after launching an available installer so that its files can be replaced. It builds on the SHA-256 verification of downloaded installers (version 1.26) and the download progress reporting (version 1.27).
 - **Background link checks**: _IntelliLink_ checks the links at startup, every 10 minutes and whenever you choose Refresh. Since version 1.28 this happens in the background, up to eight links at a time, so the window stays responsive while the Status column shows `Checking...` and the status bar reports the progress. Each source page is downloaded only once per check and read as real HTML, which covers single-quoted and unquoted `href` attributes, anchors that span several lines or contain other markup, HTML entities such as `&amp;`, redirects and pages in other character sets. Source URLs must start with `http://` or `https://`.
+- **Native ARM64 and high-DPI support**: version 1.29 adds a native ARM64 build for Windows on Arm devices and makes _IntelliLink_ Per-Monitor V2 DPI aware, so that Windows no longer stretches its windows on high-DPI and mixed-DPI displays. The main window takes the size that Windows suggests when it is moved to a monitor with another DPI, the list adapts its columns and its scroll bar, and the tray icon is loaded at the size that fits the taskbar. The Ribbon and the status bar, which MFC draws, are not re-scaled yet and keep the scale of the system DPI. The setup project still builds the x86 and x64 installers only.
 - **Stability, security and performance**: bug fixes, security updates and performance tuning continue alongside new features.
 
 ### Next (planned, next in line)
@@ -69,8 +70,8 @@ Clearer status and change notifications both need the background check introduce
 - **Fully portable edition**: the zip edition still keeps the link list (`ConfigLink.xml`) in the user profile folder and the window layout in the registry. An option to keep both next to the executable would make it fully portable.
 - **Link attributes**: show the `rel` attribute of a link (for example `nofollow`, `sponsored` or `ugc`) next to its status.
 - **Localized user interface**: genUp4win already supports several languages, but the _IntelliLink_ user interface is English only.
-- **Native ARM64 and high-DPI support**: a native ARM64 build for Windows on Arm devices (_IntelliLink_ is currently built for x86 and x64) and Per-Monitor V2 DPI awareness for a sharper interface on high-DPI and mixed-DPI displays.
-- **Continuous integration and automated tests**: build all four configurations (Debug and Release, x86 and x64) on every push and pull request, and test the link check without running the application. Neither exists in the repository today.
+- **Per-monitor scaling of the Ribbon and the status bar**: both are scaled for the system DPI and keep that scale when the window is moved to a monitor with another DPI, because the version of MFC that _IntelliLink_ uses has no per-monitor DPI support. _IntelliLink_ could re-scale them itself when the window receives `WM_DPICHANGED`.
+- **Continuous integration and automated tests**: build all six configurations (Debug and Release, x86, x64 and ARM64) on every push and pull request, and test the link check without running the application. Neither exists in the repository today.
 
 ### Help shape the roadmap
 

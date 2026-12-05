@@ -12,8 +12,9 @@ Welcome to the **IntelliLink** repository. This document provides technical cont
 - **Frameworks**: Win32 API, MFC (Static Link), Microsoft Edge WebView2
 - **License**: GNU General Public License v3.0 (GPL-3.0)
 - **Target OS**: Windows 10 / 11 (WindowsTargetPlatformVersion `10.0`)
-- **Supported Platforms**: `Win32` (x86) and `x64`
+- **Supported Platforms**: `Win32` (x86), `x64` and `ARM64` (native Windows on Arm)
 - **Supported Configurations**: `Debug` and `Release`
+- **DPI Awareness**: Per-Monitor V2 (declared in `res\PerMonitorV2.manifest`)
 
 ---
 
@@ -35,6 +36,7 @@ Welcome to the **IntelliLink** repository. This document provides technical cont
 ├── WebBrowserDlg.h / .cpp          # Embedded web browser dialog
 ├── EdgeWebBrowser.h / .cpp         # Microsoft Edge WebView2 control wrapper
 ├── CheckForUpdatesDlg.h / .cpp     # Update checker dialog (genUp4win integration)
+├── DpiHelper.h / .cpp              # DPI helpers: window / system / taskbar DPI, GetSystemMetricsForDpi
 │
 ├── MFCListView.h / .cpp            # Custom MFC list view implementation
 ├── SortListCtrl.h / .cpp           # Header-sorted list control
@@ -44,7 +46,7 @@ Welcome to the **IntelliLink** repository. This document provides technical cont
 ├── VersionInfo.h / .cpp            # Version resource reader (PJ Naughter)
 ├── tinyxml2.h / .cpp               # XML parser for link serialization (Lee Thomason)
 │
-├── res/                            # Application icons, bitmaps, ribbons (.mfcribbon-ms)
+├── res/                            # Application icons, bitmaps, ribbons (.mfcribbon-ms), Per-Monitor V2 DPI manifest
 ├── hlp/                            # HTML Help assets and topics (.htm, .hhc, .hhk, .hhp)
 │
 ├── genUp4win/                      # Submodule: Generic updater library
@@ -85,6 +87,7 @@ Welcome to the **IntelliLink** repository. This document provides technical cont
 - **Visual Studio 2022 / 2026** with:
   - Desktop development with C++
   - C++ MFC for latest v143/v145 build tools (x86 & x64)
+  - For the `ARM64` platform: MSVC Build Tools for ARM64/ARM64EC and C++ MFC for latest build tools (ARM64/ARM64EC)
   - Windows 10/11 SDK
 - **MSBuild** or **Visual Studio IDE**
 - **CMake** (3.15+) for optional CMake-based building of `genUp4win`
@@ -104,6 +107,12 @@ msbuild IntelliLink.sln /p:Configuration=Debug /p:Platform=x64
 
 # Build Release Win32
 msbuild IntelliLink.sln /p:Configuration=Release /p:Platform=Win32
+
+# Build Release ARM64 (native Windows on Arm; can be cross-built on an x64 host, but only runs on Windows on Arm)
+msbuild IntelliLink.sln /p:Configuration=Release /p:Platform=ARM64
+
+# Build Debug ARM64
+msbuild IntelliLink.sln /p:Configuration=Debug /p:Platform=ARM64
 ```
 
 #### Building genUp4win Submodule with CMake:
@@ -139,6 +148,12 @@ cmake --build . --config Release
    - Background worker thread checks remote XML update manifest.
    - Validates SHA256 hashes of update packages.
    - Launches installer upon user confirmation.
+
+6. **DPI Awareness (`DpiHelper`, `CMainFrame::OnDpiChanged`)**:
+   - The program is Per-Monitor V2 DPI aware. `res\PerMonitorV2.manifest` is merged into the executable by the manifest tool; MFC's own DPI manifest is switched off with `EnableDpiAwareness` set to `false` in the `Manifest` item definition of `IntelliLink.vcxproj`.
+   - Use `DpiHelper` (`getDpiForWindow`, `getDpiForSystem`, `getDpiForTaskbar`, `getSystemMetricsForDpi`) instead of `GetSystemMetrics` for pixel metrics, because `GetSystemMetrics` returns system-DPI values in a per-monitor aware process.
+   - `CMainFrame::OnDpiChanged` handles `WM_DPICHANGED`: it applies the rectangle that Windows suggests and reloads the tray icons.
+   - Known limitation: the MFC Ribbon, the status bar and the fonts created by MFC do not re-scale per monitor; they keep the scale of the system DPI.
 
 ---
 
@@ -189,7 +204,8 @@ Agents must strictly adhere to the project's coding standards as specified in `C
 
 ## 7. Testing & Verification
 
-- Verify clean compilation using MSBuild (`run_build` tool) across both `Win32` and `x64` configurations when applicable.
+- Verify clean compilation using MSBuild (`run_build` tool) across the `Win32`, `x64` and `ARM64` platforms when applicable (`ARM64` binaries can be built on an x64 host, but not run).
+- After changing the manifest or the project files, check that each executable has exactly one DPI manifest, for example with `mt.exe -inputresource:IntelliLink.exe;#1 -out:IntelliLink.extracted.manifest`: it must contain `dpiAware` and `dpiAwareness` set to `PerMonitorV2`.
 - Confirm MFC resource headers (`Resource.h`, `IntelliLink.rc`) remain consistent when modifying UI elements or string tables.
 - Ensure no memory leaks or unhandled exceptions are introduced in Win32 / MFC message handlers.
 

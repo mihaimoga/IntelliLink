@@ -76,6 +76,9 @@ BEGIN_MESSAGE_MAP(CMainFrame, CFrameWndEx)
 	ON_COMMAND(IDC_HIDE_APPLICATION, &CMainFrame::OnHideApplication)
 	// the tray icon was used (a click, a double click and so on)
 	ON_MESSAGE(WM_TRAYNOTIFY, OnTrayNotification)
+	// the DPI of the monitor of the window has changed (the window was dragged to another monitor, or the scale of the
+	// display was changed): use the size that Windows suggests and load the tray icons again
+	ON_MESSAGE(WM_DPICHANGED, &CMainFrame::OnDpiChanged)
 	// the window is being destroyed: remove the tray icon
 	ON_WM_DESTROY()
 	// the timer of the periodic check has fired: check the links again
@@ -114,9 +117,7 @@ CMainFrame::CMainFrame()
 	m_pLinkView = nullptr;
 	m_nTimerID = 0;
 	// the icon of the program, the happy icon (all the links are verified) and the sad icon (a link failed)
-	m_hIcons[0] = CTrayNotifyIcon::LoadIcon(IDR_MAINFRAME);
-	m_hIcons[1] = CTrayNotifyIcon::LoadIcon(IDR_HAPPY);
-	m_hIcons[2] = CTrayNotifyIcon::LoadIcon(IDR_SAD);
+	LoadTrayIcons();
 }
 
 /**
@@ -127,6 +128,38 @@ CMainFrame::CMainFrame()
  */
 CMainFrame::~CMainFrame()
 {
+}
+
+/**
+ * LoadTrayIcons - loads the three icons of the tray icon at the size that fits the DPI of the taskbar
+ *
+ * The icons are stored in m_hIcons: the icon of the program, the happy icon (all the links are verified) and the sad
+ * icon (a link failed). They are shared icons, which Windows owns, so the old ones are not destroyed when new ones
+ * are loaded. If the tray icon shows one of the old icons now, which is the case when OnDpiChanged() calls this
+ * function, it shows the same icon again, loaded for the new DPI. In the constructor the tray icon does not exist
+ * yet, so there is nothing to show again.
+ */
+void CMainFrame::LoadTrayIcons()
+{
+	// the icon that the tray icon shows now; it is null as long as the tray icon has not been created
+	const HICON hShownIcon = m_pTrayIcon.GetIcon();
+	int nShownIcon = -1;
+	if (hShownIcon != nullptr)
+	{
+		for (int nIcon = 0; nIcon != _countof(m_hIcons); ++nIcon)
+		{
+			if (m_hIcons[nIcon] == hShownIcon)
+				nShownIcon = nIcon;
+		}
+	}
+
+	m_hIcons[0] = CTrayNotifyIcon::LoadIcon(IDR_MAINFRAME);
+	m_hIcons[1] = CTrayNotifyIcon::LoadIcon(IDR_HAPPY);
+	m_hIcons[2] = CTrayNotifyIcon::LoadIcon(IDR_SAD);
+
+	// show the icon of before again, now with the size for the new DPI
+	if (nShownIcon >= 0 && m_hIcons[nShownIcon] != nullptr)
+		m_pTrayIcon.SetIcon(m_hIcons[nShownIcon]);
 }
 
 /**
@@ -378,6 +411,37 @@ LRESULT CMainFrame::OnTrayNotification(WPARAM wParam, LPARAM lParam)
 {
 	//Delegate all the work back to the default implementation in CTrayNotifyIcon.
 	m_pTrayIcon.OnTrayNotification(wParam, lParam);
+	return 0L;
+}
+
+/**
+ * OnDpiChanged - handles WM_DPICHANGED: the DPI of the monitor of the window has changed
+ *
+ * The program is Per-Monitor V2 DPI aware (see res\PerMonitorV2.manifest), so Windows does not scale the window like a
+ * bitmap any more, but tells the program that the DPI changed: when the user drags the window to a monitor with another
+ * DPI, and when the user changes the display scale of the monitor. The window is moved and resized to the rectangle
+ * that Windows suggests, which is the same part of the screen at the new scale, and that lays out the ribbon bar, the
+ * link view and the status bar again (the link view sizes its columns in OnSize()). The tray icons are loaded again,
+ * because the notification area, which draws them, can have a DPI that is not the one of the window.
+ *
+ * The ribbon bar and the status bar of MFC take their sizes and fonts from the system DPI, as all the MFC control bars
+ * do, so they do not follow the DPI of the monitor.
+ *
+ * @param wParam - the new DPI of the window: the low word is the horizontal DPI and the high word is the vertical DPI
+ * (the two are equal); it is not used, because the DPI is read from the window when it is needed
+ * @param lParam - a pointer to the RECT with the position and the size that Windows suggests for the window
+ * @return always 0, which tells Windows that the message has been handled
+ */
+LRESULT CMainFrame::OnDpiChanged(WPARAM /*wParam*/, LPARAM lParam)
+{
+	const RECT* pSuggestedRect = reinterpret_cast<const RECT*>(lParam);
+	if (pSuggestedRect != nullptr)
+	{
+		// the new size does not change the order of the windows, and the window does not take the focus
+		SetWindowPos(nullptr, pSuggestedRect->left, pSuggestedRect->top, pSuggestedRect->right - pSuggestedRect->left,
+			pSuggestedRect->bottom - pSuggestedRect->top, SWP_NOZORDER | SWP_NOACTIVATE);
+	}
+	LoadTrayIcons();
 	return 0L;
 }
 

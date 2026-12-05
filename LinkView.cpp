@@ -25,6 +25,7 @@ IntelliLink. If not, see <http://www.opensource.org/licenses/gpl-3.0.html>*/
 #include "MainFrame.h"
 #include "LinkPropertiesDlg.h"
 #include "Messages.h"
+#include "DpiHelper.h"
 
 /** the index of the Status column; the others are 0 Source URL, 1 Target URL, 2 URL Name and 3 Page Rank */
 static constexpr int STATUS_COLUMN = 4;
@@ -465,8 +466,10 @@ BOOL CLinkView::PreTranslateMessage(MSG* pMsg)
  * ResizeListCtrl - lays the columns out in proportion to the width of the list
  *
  * The usable width is the client width of the list control without the width of a vertical scroll bar, so the
- * columns still fit when the scroll bar is shown. Source URL, Target URL and URL Name get a quarter of it each,
- * Page Rank gets half of what is left (about an eighth of the width) and Status gets the rest.
+ * columns still fit when the scroll bar is shown. The width of the scroll bar is the one for the DPI of the monitor
+ * that shows the list, which is not always the system DPI (the program is Per-Monitor V2 DPI aware). Source URL,
+ * Target URL and URL Name get a quarter of the usable width each, Page Rank gets half of what is left (about an
+ * eighth of the width) and Status gets the rest.
  *
  * Every width is also saved in the application settings, where OnInitialUpdate() reads it the next time the
  * program starts. The columns are set one after the other, and the first one that cannot be set ends the work;
@@ -482,11 +485,13 @@ void CLinkView::ResizeListCtrl()
 	{
 		CRect rectClient;
 		GetListCtrl().GetClientRect(&rectClient);
+		// The width of a vertical scroll bar at the DPI of the monitor that shows the list (GetSystemMetrics() would give the system DPI)
+		const int nScrollBarWidth = DpiHelper::getSystemMetricsForDpi(SM_CXVSCROLL, DpiHelper::getDpiForWindow(GetListCtrl().GetSafeHwnd()));
 
 		CMFCHeaderCtrl& pHeaderCtrl = GetListCtrl().GetHeaderCtrl();
 
 		// Calculate Source URL column width (1/4 of available space); the width of a vertical scroll bar is left free
-		const int nSourceURL = (rectClient.Width() - GetSystemMetrics(SM_CXVSCROLL)) / 4;
+		const int nSourceURL = (rectClient.Width() - nScrollBarWidth) / 4;
 		// Save the width, so that OnInitialUpdate() can use it the next time the program starts
 		theApp.WriteInt(_T("SourceURL"), nSourceURL);
 		hdItem.cxy = nSourceURL;
@@ -509,14 +514,14 @@ void CLinkView::ResizeListCtrl()
 				if (pHeaderCtrl.SetItem(2, &hdItem))
 				{
 					// Page Rank column gets half of remaining space
-					const int nPageRank = ((rectClient.Width() - GetSystemMetrics(SM_CXVSCROLL)) - (nSourceURL + nTargetURL + nURLName)) / 2;
+					const int nPageRank = ((rectClient.Width() - nScrollBarWidth) - (nSourceURL + nTargetURL + nURLName)) / 2;
 					theApp.WriteInt(_T("PageRank"), nPageRank);
 					hdItem.cxy = nPageRank;
 					hdItem.mask = HDI_WIDTH;
 					if (pHeaderCtrl.SetItem(3, &hdItem))
 					{
 						// Status column gets the rest of available space
-						const int nStatus = (rectClient.Width() - GetSystemMetrics(SM_CXVSCROLL)) - (nSourceURL + nTargetURL + nURLName + nPageRank);
+						const int nStatus = (rectClient.Width() - nScrollBarWidth) - (nSourceURL + nTargetURL + nURLName + nPageRank);
 						theApp.WriteInt(_T("Status"), nStatus);
 						hdItem.cxy = nStatus;
 						hdItem.mask = HDI_WIDTH;

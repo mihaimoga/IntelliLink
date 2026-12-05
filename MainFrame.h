@@ -132,6 +132,14 @@ protected:  // control bar embedded members
 	/** the ID of the timer that starts the periodic check of the links; it is 0 until OnCreate() creates the timer */
 	UINT_PTR m_nTimerID;
 
+	/**
+	 * LoadTrayIcons - loads the three icons of the tray icon (m_hIcons) at the size that fits the DPI of the taskbar
+	 *
+	 * The constructor calls it, and OnDpiChanged() calls it again when the DPI changes. If the tray icon shows one of the
+	 * icons, it shows the same icon again, loaded for the new DPI.
+	 */
+	void LoadTrayIcons();
+
 // Generated message map functions
 protected:
 	/**
@@ -168,6 +176,17 @@ protected:
 	 * @return always 0
 	 */
 	afx_msg LRESULT OnTrayNotification(WPARAM wParam, LPARAM lParam);
+	/**
+	 * OnDpiChanged - handles WM_DPICHANGED: the DPI of the monitor of the window has changed
+	 *
+	 * The window is moved and resized to the rectangle that Windows suggests for the new DPI, and the tray icons are
+	 * loaded again for the DPI of the taskbar.
+	 *
+	 * @param wParam - the new DPI of the window: the low word is the horizontal DPI, the high word is the vertical DPI
+	 * @param lParam - a pointer to the RECT with the position and the size that Windows suggests for the window
+	 * @return always 0, which tells Windows that the message has been handled
+	 */
+	afx_msg LRESULT OnDpiChanged(WPARAM wParam, LPARAM lParam);
 	/**
 	 * OnTimer - handles WM_TIMER: every TIMER_INTERVAL milliseconds the links are checked again
 	 *

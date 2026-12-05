@@ -159,6 +159,7 @@ BEGIN_MESSAGE_MAP(CHLinkCtrl, CStatic) //NOLINT(modernize-avoid-c-arrays)
 #pragma warning(suppress: 26454)
 	ON_NOTIFY_EX_RANGE(TTN_NEEDTEXTW, 0, 0xFFFF, &CHLinkCtrl::OnToolTipTextW)
 	ON_MESSAGE(WM_SETTEXT, &CHLinkCtrl::OnSetText)
+	ON_MESSAGE(WM_SETFONT, &CHLinkCtrl::OnSetFont)
 	ON_WM_MOUSELEAVE()
 	ON_WM_ENABLE()
 	ON_WM_ERASEBKGND()
@@ -421,6 +422,31 @@ LRESULT CHLinkCtrl::OnSetText(WPARAM /*wParam*/, LPARAM /*lParam*/)
 	//Update ourselves
 	Invalidate();
 	UpdateWindow();
+
+	return lResult;
+}
+
+LRESULT CHLinkCtrl::OnSetFont(WPARAM /*wParam*/, LPARAM /*lParam*/)
+{
+	//let the base class do its thing
+	const LRESULT lResult = Default();
+
+	//The control gets a new font when the DPI of its window changes. The underline font must be made from the new font, and the
+	//bitmap of the parent is cached again, because the control is also resized for the new DPI
+	CFont* pFont{ GetFont() };
+	if (pFont != nullptr && m_UnderlineFont.operator HFONT())
+	{
+		LOGFONT lf{};
+		pFont->GetObject(sizeof(lf), &lf);
+
+		lf.lfUnderline = TRUE;
+		m_UnderlineFont.DeleteObject();
+		m_UnderlineFont.CreateFontIndirect(&lf);
+	}
+	FreeParentBitmap();
+
+	//Update ourselves
+	Invalidate();
 
 	return lResult;
 }

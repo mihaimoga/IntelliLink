@@ -248,6 +248,7 @@ to maintain a single distribution point for the source code.
 
 #include "stdafx.h"
 #include "NTray.h"
+#include "DpiHelper.h"
 #ifndef _INC_SHELLAPI
 #pragma message("To avoid this message, please put shellapi.h in your pre compiled header (normally stdafx.h)")
 #include <shellapi.h>
@@ -979,7 +980,10 @@ _Success_(return != false) bool CTrayNotifyIcon::SetIcon(_In_ HICON * phIcons, _
 
 HICON CTrayNotifyIcon::LoadIcon(_In_ HINSTANCE hInstance, _In_ LPCTSTR lpIconName, _In_ bool bLargeIcon) noexcept
 {
-	return static_cast<HICON>(::LoadImage(hInstance, lpIconName, IMAGE_ICON, bLargeIcon ? GetSystemMetrics(SM_CXICON) : GetSystemMetrics(SM_CXSMICON), bLargeIcon ? GetSystemMetrics(SM_CYICON) : GetSystemMetrics(SM_CYSMICON), LR_SHARED));
+	//The notification area is part of the taskbar, so the icon is sized for the DPI of the taskbar. When the program is Per-Monitor DPI aware
+	//this is not always the system DPI, which is the one that GetSystemMetrics uses
+	const UINT nDpi = DpiHelper::getDpiForTaskbar();
+	return static_cast<HICON>(::LoadImage(hInstance, lpIconName, IMAGE_ICON, DpiHelper::getSystemMetricsForDpi(bLargeIcon ? SM_CXICON : SM_CXSMICON, nDpi), DpiHelper::getSystemMetricsForDpi(bLargeIcon ? SM_CYICON : SM_CYSMICON, nDpi), LR_SHARED));
 }
 
 HICON CTrayNotifyIcon::LoadIcon(_In_ HINSTANCE hInstance, _In_ UINT nIDResource, _In_ bool bLargeIcon) noexcept

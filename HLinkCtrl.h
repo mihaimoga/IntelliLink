@@ -110,6 +110,7 @@ protected:
 	afx_msg BOOL OnToolTipTextW(UINT id, NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg LRESULT OnNcHitTest(CPoint point);
 	afx_msg LRESULT OnSetText(WPARAM wParam, LPARAM lParam);
+	afx_msg LRESULT OnSetFont(WPARAM wParam, LPARAM lParam);
 	afx_msg void OnEnable(BOOL bEnable);
 	afx_msg BOOL OnEraseBkgnd(CDC* pDC);
 	afx_msg void OnMouseLeave();

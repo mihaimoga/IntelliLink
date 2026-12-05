@@ -256,7 +256,7 @@ public:
 	afx_msg void OnDestroy();
 
 protected:
-	/** the line with the name, the version and the platform (32-bit or 64-bit) of the program */
+	/** the line with the name, the version and the platform (32-bit, 64-bit or ARM64) of the program */
 	CStatic m_ctrlVersion;
 	/** the read-only box with the license notice */
 	CEdit m_ctrlWarning;
@@ -351,7 +351,8 @@ CString GetModuleFileName(_Inout_opt_ DWORD* pdwLastError = nullptr)
  * OnInitDialog - fills in the dialog before it is shown
  *
  * Reads the product name and the version from the version resource of the executable file and shows them, together
- * with the platform that the program was built for, on one line, for example "IntelliLink version 1.28 (64-bit)".
+ * with the platform that the program was built for, on one line, for example "IntelliLink version 1.28 (64-bit)"
+ * (the platform of the native ARM64 build is "ARM64").
  * It also puts the license notice into the read-only box and sets the targets of the three hyperlinks.
  *
  * @return TRUE to give the focus to the first control of the dialog; FALSE if the path of the executable file could
@@ -383,7 +384,9 @@ BOOL CAboutDlg::OnInitDialog()
 			strVersion.Insert(nFirst + 1, _T("0"));
 		// the last part tells which platform the program was built for
 #if _WIN32 || _WIN64
-#if _WIN64
+#if defined(_M_ARM64)
+		m_ctrlVersion.SetWindowText(strName + _T(" version ") + strVersion + _T(" (ARM64)"));
+#elif _WIN64
 		m_ctrlVersion.SetWindowText(strName + _T(" version ") + strVersion + _T(" (64-bit)"));
 #else
 		m_ctrlVersion.SetWindowText(strName + _T(" version ") + strVersion + _T(" (32-bit)"));

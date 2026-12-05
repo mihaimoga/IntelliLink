@@ -73,13 +73,14 @@
 
 					<h2 id="roadmap">Roadmap</h2>
 					<p>This roadmap outlines where <em>IntelliLink</em> is heading. It brings together the work under way for the next release, the improvements that follow from how <em>IntelliLink</em> works today, and the maintenance work that goes into every release. Items are grouped by horizon rather than by date, and their order may change as feedback arrives or as the libraries <em>IntelliLink</em> builds on evolve, so please treat it as a statement of intent, not a promise. For everything that has already shipped, see the <a href="ReleaseNotes.html">Release Notes</a>.</p>
-					<p class="text-body-secondary"><small>Last reviewed: November 2026 (version 1.28 in development).</small></p>
+					<p class="text-body-secondary"><small>Last reviewed: December 2026 (version 1.29 in development).</small></p>
 
 					<h3>Now <small class="text-body-secondary fw-normal">in progress and ongoing</small></h3>
 					<ul>
 						<li><strong>Up-to-date components</strong>: each release picks up the latest Microsoft Edge WebView2 (embedded browser) and genUp4win (automatic updates) and, as new versions are published, TinyXML2 (link storage), Bootstrap (help and release notes pages) and PJ Naughter's MFC components.</li>
 						<li><strong>Update experience</strong>: version 1.28 keeps the <em>Check for Updates</em> dialog open when no new version is found, and exits the application after launching an available installer so that its files can be replaced. It builds on the SHA-256 verification of downloaded installers (version 1.26) and the download progress reporting (version 1.27).</li>
 						<li><strong>Background link checks</strong>: <em>IntelliLink</em> checks the links at startup, every 10 minutes and whenever you choose Refresh. Since version 1.28 this happens in the background, up to eight links at a time, so the window stays responsive while the Status column shows <code>Checking...</code> and the status bar reports the progress. Each source page is downloaded only once per check and read as real HTML, which covers single-quoted and unquoted <code>href</code> attributes, anchors that span several lines or contain other markup, HTML entities such as <code>&amp;amp;</code>, redirects and pages in other character sets. Source URLs must start with <code>http://</code> or <code>https://</code>.</li>
+						<li><strong>Native ARM64 and high-DPI support</strong>: version 1.29 adds a native ARM64 build for Windows on Arm devices and makes <em>IntelliLink</em> Per-Monitor V2 DPI aware, so that Windows no longer stretches its windows on high-DPI and mixed-DPI displays. The main window takes the size that Windows suggests when it is moved to a monitor with another DPI, the list adapts its columns and its scroll bar, and the tray icon is loaded at the size that fits the taskbar. The Ribbon and the status bar, which MFC draws, are not re-scaled yet and keep the scale of the system DPI. The setup project still builds the x86 and x64 installers only.</li>
 						<li><strong>Stability, security and performance</strong>: bug fixes, security updates and performance tuning continue alongside new features.</li>
 					</ul>
 
@@ -102,8 +103,8 @@
 						<li><strong>Fully portable edition</strong>: the zip edition still keeps the link list (<code>ConfigLink.xml</code>) in the user profile folder and the window layout in the registry. An option to keep both next to the executable would make it fully portable.</li>
 						<li><strong>Link attributes</strong>: show the <code>rel</code> attribute of a link (for example <code>nofollow</code>, <code>sponsored</code> or <code>ugc</code>) next to its status.</li>
 						<li><strong>Localized user interface</strong>: genUp4win already supports several languages, but the <em>IntelliLink</em> user interface is English only.</li>
-						<li><strong>Native ARM64 and high-DPI support</strong>: a native ARM64 build for Windows on Arm devices (<em>IntelliLink</em> is currently built for x86 and x64) and Per-Monitor V2 DPI awareness for a sharper interface on high-DPI and mixed-DPI displays.</li>
-						<li><strong>Continuous integration and automated tests</strong>: build all four configurations (Debug and Release, x86 and x64) on every push and pull request, and test the link check without running the application. Neither exists in the repository today.</li>
+						<li><strong>Per-monitor scaling of the Ribbon and the status bar</strong>: both are scaled for the system DPI and keep that scale when the window is moved to a monitor with another DPI, because the version of MFC that <em>IntelliLink</em> uses has no per-monitor DPI support. <em>IntelliLink</em> could re-scale them itself when the window receives <code>WM_DPICHANGED</code>.</li>
+						<li><strong>Continuous integration and automated tests</strong>: build all six configurations (Debug and Release, x86, x64 and ARM64) on every push and pull request, and test the link check without running the application. Neither exists in the repository today.</li>
 					</ul>
 
 					<h3>Help shape the roadmap</h3>
