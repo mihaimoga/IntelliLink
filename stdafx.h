@@ -1,4 +1,4 @@
-/* Copyright (C) 2014-2026 Stefan-Mihai MOGA
+/* Copyright (C) 2014-2027 Stefan-Mihai MOGA
 This file is part of IntelliLink application developed by Stefan-Mihai MOGA.
 IntelliLink is an alternative Windows version to Online Link Managers!
 
@@ -96,4 +96,4 @@ extern CComModule _Module;
 
 #define INSTALLER_URL _T("https://www.moga.doctor/freeware/IntelliLinkSetup.msi")
 #define APPLICATION_URL _T("https://www.moga.doctor/freeware/IntelliLink.xml")
-#define USER_MANUAL_URL _T("https://www.moga.doctor/intellilink/")
+#define USER_MANUAL_URL _T("https://www.moga.doctor/freeware/IntelliLink.html")
